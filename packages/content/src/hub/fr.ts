@@ -201,7 +201,7 @@ export const fr = {
     kicker: "Fréquences pirates · Bande passante libre",
     title: "Musique",
     intro:
-      "Je compose sur mon temps libre, de la psytrance au hip-hop en passant par l'électro. Quatre albums publiés sur SoundCloud.",
+      "Je compose sur mon temps libre, de la psytrance au hip-hop en passant par l'électro. Cinq albums publiés sur SoundCloud.",
     tracks: "pistes",
     play: "Lire",
     pause: "Pause",

@@ -196,7 +196,7 @@ export const en: Dictionary = {
     kicker: "Pirate frequencies · Open bandwidth",
     title: "Music",
     intro:
-      "I make music in my spare time, from psytrance to hip-hop by way of electro. Four albums out on SoundCloud.",
+      "I make music in my spare time, from psytrance to hip-hop by way of electro. Five albums out on SoundCloud.",
     tracks: "tracks",
     play: "Play",
     pause: "Pause",
