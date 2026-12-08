@@ -92,7 +92,7 @@ export const albums: Album[] = [
     url: "https://soundcloud.com/camilleabella/sets/existential-crisis",
     year: 2025,
     genre: "Electronic",
-    artwork: "https://i1.sndcdn.com/artworks-x8mvHQRll1Ob9yLZ-AKb0oQ-t500x500.jpg",
+    artwork: "/covers/existential-crisis.webp",
     tracks: [
       {
         id: 1989066751,
@@ -432,7 +432,7 @@ export const albums: Album[] = [
     url: "https://soundcloud.com/camilleabella/sets/mechanical-brain",
     year: 2017,
     genre: "Steampunk",
-    artwork: "https://i1.sndcdn.com/artworks-F6QmyU2stQHCHxpn-0mTmYA-t500x500.jpg",
+    artwork: "/covers/mechanical-brain.webp",
     tracks: [
       {
         id: 288935681,
