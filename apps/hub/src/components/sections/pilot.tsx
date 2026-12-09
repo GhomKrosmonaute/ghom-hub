@@ -91,7 +91,10 @@ export async function Pilot() {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
   const [profile, github] = await Promise.all([getProfile(locale), getGithubTelemetry()]);
   return (
-    <section id="pilote" className="relative scroll-mt-10 px-6 py-28 md:px-28 lg:px-40">
+    <section
+      id="pilote"
+      className="relative flex min-h-dvh scroll-mt-10 flex-col justify-center px-6 py-28 md:px-28 lg:px-40"
+    >
       <SectionHeader code={sectionCode("pilote")} kicker={t.pilot.kicker} title={t.pilot.title} />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(280px,360px)_minmax(0,1fr)] lg:items-start">

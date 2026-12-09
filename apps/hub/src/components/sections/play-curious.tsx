@@ -149,7 +149,7 @@ export async function PlayCurious() {
   return (
     <section
       id="playcurious"
-      className="relative scroll-mt-10 px-6 py-28 md:px-28 lg:px-40"
+      className="relative flex min-h-dvh scroll-mt-10 flex-col justify-center px-6 py-28 md:px-28 lg:px-40"
       style={{ "--glow": "#3dffb0" } as CSSProperties}
     >
       <SectionHeader code={sectionCode("playcurious")} kicker={tx.kicker} title={tx.title} />

@@ -60,7 +60,10 @@ export function GameSelect({ games }: { games: ProjectView[] }) {
 
   if (!game) {
     return (
-      <section id="jeux" className="px-8 py-28 md:px-20 lg:px-28">
+      <section
+        id="jeux"
+        className="flex min-h-dvh flex-col justify-center px-8 py-28 md:px-20 lg:px-28"
+      >
         <p className="pixel-font text-center text-muted-foreground">{t.games.empty}</p>
       </section>
     );
@@ -69,7 +72,11 @@ export function GameSelect({ games }: { games: ProjectView[] }) {
   const playable = Boolean(game.url) && game.playable;
 
   return (
-    <section ref={section} id="jeux" className="relative scroll-mt-16 px-8 py-28 md:px-20 lg:px-28">
+    <section
+      ref={section}
+      id="jeux"
+      className="relative flex min-h-dvh scroll-mt-16 flex-col justify-center px-8 py-28 md:px-20 lg:px-28"
+    >
       <header className="mb-10 text-center">
         <p className="pixel-font text-xs text-neon-2">{t.games.stage}</p>
         <h2 className="extrude mt-2 font-display text-4xl uppercase md:text-6xl">

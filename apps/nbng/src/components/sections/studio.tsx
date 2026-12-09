@@ -11,7 +11,10 @@ export async function Studio({
 }) {
   const t = await getDictionary();
   return (
-    <section id="studio" className="relative scroll-mt-16 py-28">
+    <section
+      id="studio"
+      className="relative flex min-h-dvh scroll-mt-16 flex-col justify-center py-28"
+    >
       <Ticker
         items={t.studio.ticker}
         speed={30}

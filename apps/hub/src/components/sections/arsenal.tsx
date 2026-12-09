@@ -60,7 +60,10 @@ export function Arsenal({ projects }: { projects: ProjectView[] }) {
   );
 
   return (
-    <section id="arsenal" className="relative scroll-mt-10 px-6 py-28 md:px-28 lg:px-40">
+    <section
+      id="arsenal"
+      className="relative flex min-h-dvh scroll-mt-10 flex-col justify-center px-6 py-28 md:px-28 lg:px-40"
+    >
       <SectionHeader
         code={sectionCode("arsenal")}
         kicker={t.arsenal.kicker}

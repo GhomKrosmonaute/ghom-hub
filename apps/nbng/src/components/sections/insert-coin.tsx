@@ -50,8 +50,11 @@ export function InsertCoin() {
     });
 
   return (
-    <section id="insert-coin" className="relative scroll-mt-16 px-8 py-28 md:px-20 lg:px-28">
-      <div className="mx-auto max-w-3xl border-2 border-neon-1 bg-black/80 p-8 text-center shadow-[8px_8px_0_var(--neon-2)] backdrop-blur md:p-12">
+    <section
+      id="insert-coin"
+      className="relative flex min-h-dvh scroll-mt-16 flex-col justify-center px-8 py-28 md:px-20 lg:px-28"
+    >
+      <div className="mx-auto w-full max-w-3xl border-2 border-neon-1 bg-black/80 p-8 text-center shadow-[8px_8px_0_var(--neon-2)] backdrop-blur md:p-12">
         <p className="pixel-font text-xs text-neon-2">{t.insertCoin.stage}</p>
         <h2 className="extrude mt-2 font-display text-4xl uppercase md:text-6xl">
           {t.insertCoin.title}
