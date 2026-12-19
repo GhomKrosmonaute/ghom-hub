@@ -110,6 +110,8 @@ export const fr = {
     searchLabel: "Rechercher un projet",
     searchPlaceholder: "scanner l'inventaire…",
     empty: "Aucune unité ne correspond au scan.",
+    showMore: "Afficher plus",
+    showLess: "Afficher moins",
   },
   product: {
     featured: "★ SÉLECTION",

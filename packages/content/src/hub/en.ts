@@ -105,6 +105,8 @@ export const en: Dictionary = {
     searchLabel: "Search for a project",
     searchPlaceholder: "scan the inventory…",
     empty: "No unit matches the scan.",
+    showMore: "Show more",
+    showLess: "Show less",
   },
   product: {
     featured: "★ FEATURED",

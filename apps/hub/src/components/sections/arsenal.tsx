@@ -4,8 +4,8 @@ import { countByKind, filterCatalog, KIND_META, type ProjectKind } from "@ghom/c
 import { Input } from "@ghom/ui/components/input";
 import { playSfx } from "@ghom/ui/hooks/use-sfx";
 import { cn } from "@ghom/ui/lib/utils";
-import { Search } from "lucide-react";
-import { useDeferredValue, useMemo, useState } from "react";
+import { ChevronDown, Search } from "lucide-react";
+import { useCallback, useDeferredValue, useMemo, useState } from "react";
 import { useI18n } from "@/i18n/client";
 import type { ProjectView } from "@/lib/projects";
 import { sectionCode } from "../hud/sections";
@@ -15,12 +15,36 @@ import { SectionHeader } from "./section-header";
 
 type KindFilter = ProjectKind | "ALL";
 
+const COLLAPSED_ROWS = 2;
+const THIRD_ROW_PEEK = 120;
+
+type Clip = { collapsed: number; full: number; hidden: number };
+
+function measureClip(grid: HTMLElement): Clip | null {
+  const children = Array.from(grid.children) as HTMLElement[];
+  const tops: number[] = [];
+  for (const [index, child] of children.entries()) {
+    const top = child.offsetTop - grid.offsetTop;
+    if (!tops.includes(top)) tops.push(top);
+    if (tops.length > COLLAPSED_ROWS) {
+      return {
+        collapsed: top + THIRD_ROW_PEEK,
+        full: grid.scrollHeight,
+        hidden: children.length - index,
+      };
+    }
+  }
+  return null;
+}
+
 export function Arsenal({ projects }: { projects: ProjectView[] }) {
   const { t, locale } = useI18n();
   const [kind, setKind] = useState<KindFilter>("ALL");
   const [query, setQuery] = useState("");
   const [showArchived, setShowArchived] = useState(false);
   const [inspected, setInspected] = useState<ProjectView | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [clip, setClip] = useState<Clip | null>(null);
   const deferredQuery = useDeferredValue(query);
 
   const counts = useMemo(() => countByKind(projects), [projects]);
@@ -36,6 +60,23 @@ export function Arsenal({ projects }: { projects: ProjectView[] }) {
     const byId = new Map(projects.map((p) => [p.id, p]));
     return filtered.map((p) => byId.get(p.id)!);
   }, [projects, kind, deferredQuery, showArchived]);
+
+  const gridRef = useCallback((grid: HTMLDivElement | null) => {
+    if (!grid) return;
+    const measure = () => setClip(measureClip(grid));
+    measure();
+    const resize = new ResizeObserver(measure);
+    const mutation = new MutationObserver(measure);
+    resize.observe(grid);
+    mutation.observe(grid, { childList: true });
+    return () => {
+      resize.disconnect();
+      mutation.disconnect();
+      setClip(null);
+    };
+  }, []);
+
+  const collapsed = !expanded && clip !== null;
 
   const archivedCount = projects.filter((p) => p.status === "ARCHIVED").length;
 
@@ -110,18 +151,58 @@ export function Arsenal({ projects }: { projects: ProjectView[] }) {
           {t.arsenal.empty}
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {visible.map((p, i) => (
-            // fill-mode-backwards : une fois l'entrée finie, plus de filter/transform résiduel,
-            // sinon le conteneur devient une « backdrop root » et coupe le flou des cartes.
-            <div
-              key={p.id}
-              className="h-full animate-in fade-in slide-in-from-bottom-4 fill-mode-backwards duration-500"
-              style={{ animationDelay: `${i * 60}ms` }}
-            >
-              <ProductCard project={p} onInspect={() => setInspected(p)} />
+        <div>
+          <div
+            className="overflow-hidden transition-[max-height] duration-500 ease-out"
+            style={
+              clip
+                ? {
+                    maxHeight: collapsed ? clip.collapsed : clip.full,
+                    maskImage: collapsed
+                      ? `linear-gradient(to bottom, #000 calc(100% - ${THIRD_ROW_PEEK}px), transparent)`
+                      : undefined,
+                  }
+                : undefined
+            }
+          >
+            <div ref={gridRef} className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              {visible.map((p, i) => (
+                // fill-mode-backwards : une fois l'entrée finie, plus de filter/transform résiduel,
+                // sinon le conteneur devient une « backdrop root » et coupe le flou des cartes.
+                <div
+                  key={p.id}
+                  className="h-full animate-in fade-in slide-in-from-bottom-4 fill-mode-backwards duration-500"
+                  style={{ animationDelay: `${i * 60}ms` }}
+                >
+                  <ProductCard project={p} onInspect={() => setInspected(p)} />
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+          {clip && (
+            <div className="mt-6 flex justify-center">
+              <button
+                type="button"
+                onClick={() => {
+                  playSfx("click");
+                  if (expanded) {
+                    document.getElementById("arsenal")?.scrollIntoView({ behavior: "smooth" });
+                  }
+                  setExpanded((v) => !v);
+                }}
+                aria-expanded={expanded}
+                className="cyber-clip-sm flex items-center gap-2 border border-neon-1/50 px-4 py-2 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-neon-1 transition-all hover:bg-neon-1 hover:text-black hover:shadow-[0_0_18px_-4px_var(--neon-1)]"
+              >
+                {expanded ? t.arsenal.showLess : t.arsenal.showMore}
+                {!expanded && (
+                  <span className="opacity-60">+{String(clip.hidden).padStart(2, "0")}</span>
+                )}
+                <ChevronDown
+                  className={cn("size-3.5 transition-transform", expanded && "rotate-180")}
+                />
+              </button>
+            </div>
+          )}
         </div>
       )}
 

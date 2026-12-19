@@ -16,6 +16,7 @@ const config: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
       { protocol: "https", hostname: "nobrainnogame.ghom.fr", pathname: "/covers/**" },
+      { protocol: "https", hostname: "ghom.fr", pathname: "/covers/**" },
     ],
   },
   turbopack: { root },
