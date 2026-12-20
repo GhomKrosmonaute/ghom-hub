@@ -126,7 +126,7 @@ export const cv: Record<Locale, Cv> = {
         points: [
           "Projets web et jeux vidéo en TypeScript, de la conception à la mise en ligne.",
           "Création de ghom.fr : monorepo Next.js 16, scène 3D three.js, PostgreSQL, Prisma et console d'administration, déployé sur Vercel.",
-          "Fondation du studio No Brain No Game : jeux tactiques jouables dans le navigateur.",
+          "Fondation du studio No Brain No Game : conception, développement et sortie de RogueKill, jeu tactique à génération procédurale (TypeScript, PixiJS), sur le web et Google Play.",
         ],
       },
       {
@@ -250,7 +250,7 @@ export const cv: Record<Locale, Cv> = {
         points: [
           "Web and game projects in TypeScript, from design to release.",
           "Built ghom.fr: Next.js 16 monorepo, three.js 3D scene, PostgreSQL, Prisma and an admin console, deployed on Vercel.",
-          "Founded the No Brain No Game studio: tactical games playable in the browser.",
+          "Founded the No Brain No Game studio: designed, built and released RogueKill, a procedurally generated tactical game (TypeScript, PixiJS), on the web and Google Play.",
         ],
       },
       {
