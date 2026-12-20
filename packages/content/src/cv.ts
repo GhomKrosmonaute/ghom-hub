@@ -9,7 +9,6 @@ type Entry = { title: string; org: string; meta: string; period: string; points:
 
 export type Cv = {
   name: string;
-  plainName: string;
   role: string;
   headline: string;
   location: string;
@@ -21,7 +20,6 @@ export type Cv = {
     back: string;
     download: string;
     print: string;
-    profile: string;
     experience: string;
     education: string;
     skills: string;
@@ -66,6 +64,7 @@ const skills = {
     "PostgreSQL",
     "Prisma",
     "Drizzle ORM",
+    "discord.js",
   ],
   quality: [
     "Playwright",
@@ -82,12 +81,11 @@ const skills = {
 export const cv: Record<Locale, Cv> = {
   fr: {
     name: "Camille « Ghom » Abella",
-    plainName: "Camille Abella",
     role: "Développeur full-stack & game dev",
-    headline: "Développeur full-stack TypeScript · React, Next.js, Node.js",
+    headline: "TypeScript · React · Next.js · Node.js",
     location: "Perpignan, France · télétravail",
     summary:
-      "Développeur full-stack TypeScript (React, Next.js, Node.js, PostgreSQL) avec 7 ans d'expérience entre produit SaaS, serious games et open source. J'interviens de bout en bout, du schéma de base de données à l'interface animée, avec des tests automatisés et une CI/CD fiable. Habitué au full remote, je cherche un CDI ou des missions freelance en télétravail.",
+      "Développeur full-stack TypeScript (React, Next.js, Node.js, PostgreSQL) avec 7 ans d'expérience entre produit SaaS, serious games et open source. J'interviens de bout en bout, du schéma de base de données à l'interface animée, avec des tests automatisés, une CI/CD fiable et un goût prononcé pour les interfaces qui ont du caractère et les architectures qui restent simples. Habitué au full remote, je cherche un CDI ou des missions freelance en télétravail.",
     contact,
     ui: {
       pageTitle: "CV",
@@ -96,7 +94,6 @@ export const cv: Record<Locale, Cv> = {
       back: "Retour au hub",
       download: "Télécharger le PDF",
       print: "Imprimer",
-      profile: "Profil",
       experience: "Expérience professionnelle",
       education: "Formation",
       skills: "Compétences",
@@ -115,7 +112,7 @@ export const cv: Record<Locale, Cv> = {
           "Fonctionnalités livrées de bout en bout, de la base de données au back-office : membres et invitations, double authentification (2FA), connexion OAuth aux réseaux sociaux, feature flags (tRPC, PostgreSQL, Drizzle ORM).",
           "Tests end-to-end Playwright (dont 20 scénarios d'inscription et d'onboarding) et CI/CD GitHub Actions : exécution en parallèle et correction des tests instables.",
           "IA appliquée au développement : traduction multilingue automatisée en CI (AWS Bedrock), revue de code et triage assistés par agents (Claude Code).",
-          "Équipe R&D puis équipe produit, sur un monorepo Turborepo avec revue de code systématique.",
+          "Équipe R&D (prototypes et explorations techniques), puis équipe produit : développement en équipe sur un monorepo Turborepo, coding collaboratif et revue de code systématique.",
         ],
       },
       {
@@ -126,7 +123,7 @@ export const cv: Record<Locale, Cv> = {
         points: [
           "Projets web et jeux vidéo en TypeScript, de la conception à la mise en ligne.",
           "Création de ghom.fr : monorepo Next.js 16, scène 3D three.js, PostgreSQL, Prisma et console d'administration, déployé sur Vercel.",
-          "Fondation du studio No Brain No Game : conception, développement et sortie de RogueKill, jeu tactique à génération procédurale (TypeScript, PixiJS), sur le web et Google Play.",
+          "Fondation du studio No Brain No Game : jeux tactiques jouables dans le navigateur, dont RogueKill, à génération procédurale (TypeScript, PixiJS), conçu, développé et sorti sur le web et Google Play.",
         ],
       },
       {
@@ -135,6 +132,7 @@ export const cv: Record<Locale, Cv> = {
         meta: "Alternance · Perpignan",
         period: "juil. 2020 – sept. 2023",
         points: [
+          "Studio de serious games : développement de jeux vidéo, web et mobile, gestion de projet.",
           "Développeur principal de CRISPR Crunch, puzzle game mobile sur l'édition génétique : gameplay, interface, animations et intégration mobile.",
           "Premier contributeur de RedMetrics, plateforme open source d'analytics pour jeux : API, PostgreSQL, tableau de bord React et SDK JavaScript (TypeScript, Express, Docker).",
           "Jeux web Neuroboost (PixiJS), Sea Rescue (three.js) et Edenred Boat Quest, ce dernier conçu en moins d'un mois.",
@@ -195,7 +193,7 @@ export const cv: Record<Locale, Cv> = {
     ],
     highlights: [
       "Fondateur des Laboratoires JS (2018) : près de 1000 personnes réunies sur Discord pour apprendre le JavaScript.",
-      "Open source : Bot.ts, framework TypeScript pour bots Discord, et des librairies npm (@ghom/orm, @ghom/booyah).",
+      "Open source : Bot.ts, framework TypeScript pour bots Discord, et d'autres librairies npm (@ghom/orm, @ghom/booyah…).",
       "3ᵉ place au Startup Weekend Perpignan (2019).",
     ],
     certifications: [
@@ -206,12 +204,11 @@ export const cv: Record<Locale, Cv> = {
   },
   en: {
     name: "Camille “Ghom” Abella",
-    plainName: "Camille Abella",
     role: "Full-stack & game developer",
-    headline: "Full-stack TypeScript developer · React, Next.js, Node.js",
+    headline: "TypeScript · React · Next.js · Node.js",
     location: "Perpignan, France · remote",
     summary:
-      "Full-stack TypeScript developer (React, Next.js, Node.js, PostgreSQL) with 7 years of experience across a SaaS product, serious games and open source. I work end to end, from the database schema to the animated interface, with automated tests and reliable CI/CD. Used to fully remote work, I am looking for a permanent role or freelance contracts, remote.",
+      "Full-stack TypeScript developer (React, Next.js, Node.js, PostgreSQL) with 7 years of experience across a SaaS product, serious games and open source. I work end to end, from the database schema to the animated interface, with automated tests, reliable CI/CD and a taste for interfaces with character and architectures that stay simple. Used to fully remote work, I am looking for a permanent role or freelance contracts, remote.",
     contact,
     ui: {
       pageTitle: "Résumé",
@@ -220,7 +217,6 @@ export const cv: Record<Locale, Cv> = {
       back: "Back to the hub",
       download: "Download the PDF",
       print: "Print",
-      profile: "Profile",
       experience: "Work experience",
       education: "Education",
       skills: "Skills",
@@ -239,7 +235,7 @@ export const cv: Record<Locale, Cv> = {
           "Features shipped end to end, from the database to the back office: members and invitations, two-factor authentication (2FA), OAuth connection to social networks, feature flags (tRPC, PostgreSQL, Drizzle ORM).",
           "Playwright end-to-end tests (including 20 sign-up and onboarding scenarios) and GitHub Actions CI/CD: parallel runs and flaky test fixes.",
           "AI applied to development: automated multilingual translation in CI (AWS Bedrock), agent-assisted code review and triage (Claude Code).",
-          "R&D team, then product team, on a Turborepo monorepo with systematic code review.",
+          "R&D team (prototypes and technical explorations), then product team: team development on a Turborepo monorepo, collaborative coding and systematic code review.",
         ],
       },
       {
@@ -250,7 +246,7 @@ export const cv: Record<Locale, Cv> = {
         points: [
           "Web and game projects in TypeScript, from design to release.",
           "Built ghom.fr: Next.js 16 monorepo, three.js 3D scene, PostgreSQL, Prisma and an admin console, deployed on Vercel.",
-          "Founded the No Brain No Game studio: designed, built and released RogueKill, a procedurally generated tactical game (TypeScript, PixiJS), on the web and Google Play.",
+          "Founded the No Brain No Game studio: tactical games playable in the browser, including RogueKill, a procedurally generated one (TypeScript, PixiJS), designed, built and released on the web and Google Play.",
         ],
       },
       {
@@ -259,6 +255,7 @@ export const cv: Record<Locale, Cv> = {
         meta: "Work-study · Perpignan",
         period: "Jul 2020 – Sep 2023",
         points: [
+          "Serious games studio: game, web and mobile development, project management.",
           "Lead developer of CRISPR Crunch, a mobile puzzle game about gene editing: gameplay, UI, animation and mobile integration.",
           "Top contributor to RedMetrics, an open source analytics platform for games: API, PostgreSQL, React dashboard and JavaScript SDK (TypeScript, Express, Docker).",
           "Web games Neuroboost (PixiJS), Sea Rescue (three.js) and Edenred Boat Quest, the latter built in under a month.",
@@ -319,7 +316,7 @@ export const cv: Record<Locale, Cv> = {
     ],
     highlights: [
       "Founder of Les Laboratoires JS (2018): close to 1,000 people on Discord learning JavaScript together.",
-      "Open source: Bot.ts, a TypeScript framework for Discord bots, and npm libraries (@ghom/orm, @ghom/booyah).",
+      "Open source: Bot.ts, a TypeScript framework for Discord bots, and other npm libraries (@ghom/orm, @ghom/booyah…).",
       "3rd place at Startup Weekend Perpignan (2019).",
     ],
     certifications: [

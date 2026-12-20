@@ -1,7 +1,6 @@
 import { type Cv, cv, cvPdfPath } from "@ghom/content";
 import { LOCALES, type Locale, localizePath } from "@ghom/core";
 import Link from "next/link";
-import { CvPrint } from "./cv-print";
 import { PrintButton } from "./print-button";
 
 const LOGO = (
@@ -27,7 +26,7 @@ function Timeline({ entries, compact }: { entries: Cv["experience"]; compact?: b
       {entries.map((e) => (
         <li key={`${e.org}${e.title}`} className="relative">
           <span className="absolute top-1.5 -left-[1.3rem] size-2 rotate-45 border border-neon-2 bg-[#05060b]" />
-          <div className="flex flex-col gap-x-3 sm:flex-row sm:items-baseline sm:justify-between">
+          <div className="flex flex-col gap-x-3 sm:flex-row sm:items-baseline sm:justify-between print:flex-row print:items-baseline print:justify-between">
             <p className={compact ? "text-[0.78rem] font-semibold" : "font-semibold"}>
               {e.title}
               <span className="font-normal text-neon-1"> · {e.org}</span>
@@ -51,12 +50,12 @@ function Timeline({ entries, compact }: { entries: Cv["experience"]; compact?: b
   );
 }
 
-/** Themed sheet on screen; print and PDF use the plain, ATS-readable `CvPrint`. */
+/** CV imprimable : une feuille A4, identique à l'écran, à l'impression et dans le PDF. */
 export function CvSheet({ locale }: { locale: Locale }) {
   const t = cv[locale];
   const other = LOCALES.find((l) => l !== locale) as Locale;
   return (
-    <main className="cv-page tech-grid min-h-dvh bg-void px-4 py-8 print:min-h-0 print:bg-white print:bg-none print:p-0">
+    <main className="cv-page tech-grid min-h-dvh bg-void px-4 py-8 print:bg-transparent print:p-0">
       <nav className="mx-auto mb-6 flex max-w-[210mm] flex-wrap items-center justify-between gap-3 font-mono text-xs uppercase tracking-[0.2em] print:hidden">
         <Link href={localizePath(locale)} className="neon-text underline-offset-8 hover:underline">
           ◂ {t.ui.back}
@@ -79,7 +78,7 @@ export function CvSheet({ locale }: { locale: Locale }) {
         </span>
       </nav>
 
-      <article className="cv-sheet mx-auto flex w-full max-w-[210mm] flex-col overflow-hidden bg-[#05060b] text-white shadow-[0_0_40px_rgba(0,240,255,.15)] ring-1 ring-neon-1/30 md:min-h-[297mm] print:hidden">
+      <article className="cv-sheet mx-auto flex w-full max-w-[210mm] flex-col overflow-hidden bg-[#05060b] text-white shadow-[0_0_40px_rgba(0,240,255,.15)] ring-1 ring-neon-1/30 md:min-h-[297mm] print:shadow-none print:ring-0">
         <header className="relative border-b border-neon-1/40 bg-[radial-gradient(circle_at_90%_0%,rgba(255,43,214,.25),transparent_55%),linear-gradient(180deg,#0b1020,#05060b)] px-8 pt-7 pb-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-center gap-4">
@@ -89,12 +88,13 @@ export function CvSheet({ locale }: { locale: Locale }) {
                   {t.name}
                 </h1>
                 <p className="text-lg text-neon-2">{t.role}</p>
+                <p className="font-mono text-[0.75rem] text-neon-1">{t.headline}</p>
                 <p className="font-mono text-[0.7rem] uppercase tracking-[0.15em] text-white/60">
                   {t.location}
                 </p>
               </div>
             </div>
-            <ul className="space-y-0.5 font-mono sm:text-right text-[0.7rem] text-white/80">
+            <ul className="space-y-0.5 font-mono sm:text-right print:text-right text-[0.7rem] text-white/80">
               {t.contact.map((c) => (
                 <li key={c.href}>
                   <a href={c.href} className="hover:text-neon-1">
@@ -107,7 +107,7 @@ export function CvSheet({ locale }: { locale: Locale }) {
           <p className="mt-4 text-[0.82rem] leading-relaxed text-white/85">{t.summary}</p>
         </header>
 
-        <div className="grid flex-1 gap-6 px-8 py-5 md:grid-cols-[minmax(0,1fr)_14rem]">
+        <div className="grid flex-1 gap-6 px-8 py-5 md:grid-cols-[minmax(0,1fr)_14rem] print:grid-cols-[minmax(0,1fr)_14rem]">
           <div className="space-y-6">
             <section>
               <Title>{t.ui.experience}</Title>
@@ -162,7 +162,7 @@ export function CvSheet({ locale }: { locale: Locale }) {
 
         <footer className="border-t border-neon-1/40 bg-[#0b1020] px-8 py-4">
           <Title>{t.ui.highlights}</Title>
-          <ul className="grid gap-3 text-[0.75rem] leading-snug text-white/85 md:grid-cols-3">
+          <ul className="grid gap-3 text-[0.75rem] leading-snug text-white/85 md:grid-cols-3 print:grid-cols-3">
             {t.highlights.map((h) => (
               <li key={h} className="border-l-2 border-neon-2 pl-2">
                 {h}
@@ -171,7 +171,6 @@ export function CvSheet({ locale }: { locale: Locale }) {
           </ul>
         </footer>
       </article>
-      <CvPrint t={t} locale={locale} />
     </main>
   );
 }

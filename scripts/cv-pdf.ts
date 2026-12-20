@@ -16,7 +16,13 @@ for (const [locale, path] of [
   await page.goto(base + path, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   const out = `apps/hub/public${cvPdfPath(locale)}`;
-  await page.pdf({ path: out, format: "A4", preferCSSPageSize: true, tagged: true });
+  await page.pdf({
+    path: out,
+    format: "A4",
+    printBackground: true,
+    preferCSSPageSize: true,
+    tagged: true,
+  });
   console.log(`${locale} → ${out}`);
 }
 await browser.close();

@@ -34,58 +34,37 @@
   }
 }
 
-/* CV (/cv): print and PDF output, plain on purpose so that ATS parsers read it. */
+/* CV (/cv) : une feuille A4 sans marge, couleurs conservées à l'impression et dans le PDF. */
 @media print {
   @page {
     size: A4;
-    margin: 9mm 14mm;
+    margin: 0;
   }
-  html:has(.cv-page),
-  body:has(.cv-page) {
-    background: #fff;
+  .cv-page,
+  .cv-page * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
-  .cv-print {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 8.9pt;
-    line-height: 1.3;
-    letter-spacing: normal;
-    color: #1a1a1a;
+  .cv-page {
+    background: #05060b;
   }
-  .cv-print h1 {
-    font-size: 19pt;
-    font-weight: 700;
-    line-height: 1.15;
+  .cv-sheet {
+    --cv-zoom: 0.84;
+    zoom: var(--cv-zoom);
+    width: calc(210mm / var(--cv-zoom));
+    max-width: none;
+    height: calc(297mm / var(--cv-zoom));
+    min-height: 0;
   }
-  .cv-print-headline {
-    font-size: 11.5pt;
-    font-weight: 700;
-    color: #0b5c73;
+  /* Kerning and wide tracking make PDF parsers split or merge words ("PostgreS QL", "E X P"). */
+  .cv-sheet,
+  .cv-sheet * {
+    font-kerning: none;
+    font-variant-ligatures: none;
+    letter-spacing: 0;
   }
-  .cv-print h2 {
-    margin: 6pt 0 2pt;
-    border-bottom: 0.75pt solid #0b5c73;
-    font-size: 10.5pt;
-    font-weight: 700;
-    color: #0b5c73;
-    break-after: avoid;
-  }
-  .cv-print h3 {
-    font-weight: 700;
-    break-after: avoid;
-  }
-  .cv-print strong {
-    font-weight: 700;
-  }
-  .cv-print-entry {
-    margin-bottom: 3.5pt;
-    break-inside: avoid;
-  }
-  .cv-print-meta {
-    color: #555;
-  }
-  .cv-print ul {
-    padding-left: 11pt;
-    list-style: disc;
+  .cv-sheet .font-mono.uppercase {
+    letter-spacing: 0.08em;
   }
 }
 
