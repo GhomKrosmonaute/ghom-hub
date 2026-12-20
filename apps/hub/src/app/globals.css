@@ -34,25 +34,58 @@
   }
 }
 
-/* CV (/cv) : une feuille A4 sans marge, couleurs conservées à l'impression et dans le PDF. */
+/* CV (/cv): print and PDF output, plain on purpose so that ATS parsers read it. */
 @media print {
   @page {
     size: A4;
-    margin: 0;
+    margin: 9mm 14mm;
   }
-  .cv-page,
-  .cv-page * {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
+  html:has(.cv-page),
+  body:has(.cv-page) {
+    background: #fff;
   }
-  .cv-page {
-    background: #05060b;
+  .cv-print {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.9pt;
+    line-height: 1.3;
+    letter-spacing: normal;
+    color: #1a1a1a;
   }
-  .cv-sheet {
-    width: 210mm;
-    max-width: none;
-    height: 297mm;
-    aspect-ratio: auto;
+  .cv-print h1 {
+    font-size: 19pt;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .cv-print-headline {
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: #0b5c73;
+  }
+  .cv-print h2 {
+    margin: 6pt 0 2pt;
+    border-bottom: 0.75pt solid #0b5c73;
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #0b5c73;
+    break-after: avoid;
+  }
+  .cv-print h3 {
+    font-weight: 700;
+    break-after: avoid;
+  }
+  .cv-print strong {
+    font-weight: 700;
+  }
+  .cv-print-entry {
+    margin-bottom: 3.5pt;
+    break-inside: avoid;
+  }
+  .cv-print-meta {
+    color: #555;
+  }
+  .cv-print ul {
+    padding-left: 11pt;
+    list-style: disc;
   }
 }
 
