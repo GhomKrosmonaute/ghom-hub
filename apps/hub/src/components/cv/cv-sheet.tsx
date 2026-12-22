@@ -75,6 +75,13 @@ export function CvSheet({ locale }: { locale: Locale }) {
           >
             ↓ {t.ui.download}
           </a>
+          <a
+            href="/cv/camille-abella-cv-alimentaire.pdf"
+            download
+            className="border border-white/25 px-3 py-2 text-foreground/80 transition-colors hover:border-neon-2 hover:text-neon-2"
+          >
+            ↓ {locale === "fr" ? "CV alimentaire (PDF)" : "Local jobs CV (PDF)"}
+          </a>
         </span>
       </nav>
 
