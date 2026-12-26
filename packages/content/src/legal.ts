@@ -19,7 +19,7 @@ export type LegalPage = (typeof LEGAL_PAGES)[number];
 export type LegalSite = "HUB" | "STUDIO";
 
 /** Date de dernière mise à jour (ISO), affichée sur les pages. */
-export const LEGAL_UPDATED = "2026-11-03";
+export const LEGAL_UPDATED = "2026-12-26";
 
 /** Éditrice des deux sites. */
 export const PUBLISHER = {
@@ -492,6 +492,7 @@ function privacy(s: SiteFacts, locale: Locale): LegalDoc {
             "Your data is only accessible to the publisher. It is never sold, rented or shared for commercial purposes.",
             "Technical processors: Vercel Inc. (hosting, Frankfurt region), Neon, LLC — a Databricks, Inc. subsidiary (database, stored in Frankfurt, Germany) — and Resend (Plus Five Five, Inc., https://resend.com) for sending emails. These companies are based in the United States; any transfer outside the European Union is covered by the EU-US Data Privacy Framework and/or the European Commission's standard contractual clauses.",
             "Buy Me a Coffee links lead to a third-party platform that processes your data under its own policy; the Site sends it no information.",
+            "Demo videos are hosted on YouTube (Google Ireland Limited). Nothing is loaded from YouTube until you start a video; playback then uses its privacy-enhanced mode (youtube-nocookie.com), under Google's own policy: https://policies.google.com/privacy.",
           ],
         },
         {
@@ -550,6 +551,7 @@ function privacy(s: SiteFacts, locale: Locale): LegalDoc {
           "Tes données ne sont accessibles qu'à l'éditrice. Elles ne sont jamais vendues, louées ni cédées à des fins commerciales.",
           "Sous-traitants techniques : Vercel Inc. (hébergement, région de Francfort), Neon, LLC — filiale de Databricks, Inc. — (base de données, stockée à Francfort, Allemagne) et Resend (Plus Five Five, Inc., https://resend.com) pour l'envoi des e-mails. Ces sociétés sont établies aux États-Unis ; un éventuel transfert hors de l'Union européenne est encadré par le Data Privacy Framework UE–États-Unis et/ou les clauses contractuelles types de la Commission européenne.",
           "Les liens Buy Me a Coffee mènent vers une plateforme tierce qui traite tes données selon sa propre politique ; le Site ne lui transmet aucune information.",
+          "Les vidéos de démo sont hébergées par YouTube (Google Ireland Limited). Rien n'est chargé depuis YouTube tant que tu ne lances pas une vidéo ; la lecture utilise alors son mode de confidentialité avancée (youtube-nocookie.com), selon la politique de Google : https://policies.google.com/privacy.",
         ],
       },
       {

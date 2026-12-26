@@ -378,11 +378,18 @@ export function ProjectForm({
                 placeholder="https://…/cover.webp"
                 description="Sinon un glyphe généré est affiché."
               />
+              <TextField
+                name="videos"
+                label="Vidéos de démo"
+                rows={5}
+                placeholder={"https://www.youtube.com/watch?v=…\nhttps://www.youtube.com/shorts/…"}
+                description="Liens YouTube, un par ligne ; la première s'ouvre avec « Voir la démo ». Un lien /shorts/ s'affiche en vertical. Les titres viennent de YouTube."
+              />
             </TabsContent>
 
             <TabsContent value="game" className="mt-6 grid gap-5">
               <p className="text-sm text-muted-foreground">
-                Affiché sur l&apos;écran « Select your game » du studio.
+                Affiché sur l&apos;écran « Choisis ton jeu » du studio.
               </p>
               <div className="grid gap-5 md:grid-cols-2">
                 <TextField

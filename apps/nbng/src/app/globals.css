@@ -11,7 +11,7 @@
   --card: #0d0810;
   --popover: #0b0710;
   --primary-foreground: #0b0f00;
-  --muted-foreground: #8f8299;
+  --muted-foreground: #b8acc2;
   --border: color-mix(in oklab, var(--neon-1) 18%, #221a28);
   --input: color-mix(in oklab, var(--neon-1) 26%, #221a28);
 }
@@ -27,20 +27,16 @@
     6px 6px 18px rgb(0 0 0 / 0.8);
 }
 
-.pixel-font {
-  font-family: var(--font-mono);
-  -webkit-font-smoothing: none;
+/* Relief plus fin pour les titres de section : la lettre reste nette */
+.extrude-sm {
+  text-shadow:
+    1px 1px 0 var(--neon-2),
+    2px 2px 0 var(--neon-2),
+    3px 3px 0 color-mix(in oklab, var(--neon-2) 60%, black);
 }
 
-@keyframes press-start {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0.15;
-  }
+.pixel-font {
+  font-family: var(--font-mono);
 }
 
 @keyframes crt-on {

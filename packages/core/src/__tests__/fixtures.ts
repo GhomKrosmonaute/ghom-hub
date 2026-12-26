@@ -14,6 +14,7 @@ export function makeProject(overrides: Partial<Project> = {}): Project {
     externalUrl: null,
     repoUrl: null,
     coverUrl: null,
+    videos: [],
     accent: "#00f0ff",
     tags: [],
     stack: [],

@@ -45,7 +45,7 @@ export function ArcadeShell({
         playSfx("click");
         goTo(stage.id);
       }
-      if (e.key === "Enter" && pointer.scroll < 0.05) {
+      if (e.key === "Enter" && e.target === document.body && pointer.scroll < 0.05) {
         playSfx("coin");
         goTo("jeux");
       }
@@ -66,6 +66,9 @@ export function ArcadeShell({
     >
       <div aria-hidden className="fixed inset-0 bg-void">
         <BrainScene />
+        {/* Effets CRT et voile : derrière le contenu, jamais par-dessus les textes */}
+        <div className="scanlines absolute inset-0 opacity-70" />
+        <div className="absolute inset-0 bg-background/80 md:bg-transparent md:bg-[linear-gradient(90deg,var(--background)_10%,transparent_75%)]" />
       </div>
       {children}
       <Bezel hubUrl={hubUrl} rootDomain={rootDomain} />

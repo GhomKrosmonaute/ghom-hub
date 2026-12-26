@@ -19,6 +19,7 @@ const project = {
   externalUrl: "https://astragram.vercel.app",
   repoUrl: null,
   coverUrl: "https://ghom.fr/covers/astragram.webp",
+  videos: [],
   accent: "#19c3b3",
   tags: ["réseau social", "seniors", "anti-arnaque", "modération"],
   stack: ["React", "Vite", "TypeScript", "Vercel Functions", "IndexedDB", "Jev"],

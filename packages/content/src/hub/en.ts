@@ -108,6 +108,15 @@ export const en: Dictionary = {
     showMore: "Show more",
     showLess: "Show less",
   },
+  video: {
+    heading: "Videos",
+    untitled: "Video {n}",
+    watch: "Watch the demo",
+    previous: "Previous video",
+    next: "Next video",
+    close: "Close",
+    notice: "played through YouTube",
+  },
   product: {
     featured: "★ FEATURED",
     restricted: "restricted access",

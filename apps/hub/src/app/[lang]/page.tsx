@@ -18,8 +18,10 @@ export const revalidate = 60;
 export default async function HomePage() {
   const [locale, t] = await Promise.all([getLocale(), getDictionary()]);
   const [personal, studio] = await Promise.all([getProjects("PERSONAL"), getProjects("STUDIO")]);
-  const projects = personal.data.map((p) => toView(p, locale));
-  const games = studio.data.map((p) => toView(p, locale));
+  const [projects, games] = await Promise.all([
+    Promise.all(personal.data.map((p) => toView(p, locale))),
+    Promise.all(studio.data.map((p) => toView(p, locale))),
+  ]);
   const offline = personal.source === "fallback";
   const studioUrl = withLocale(STUDIO_URL, locale);
 

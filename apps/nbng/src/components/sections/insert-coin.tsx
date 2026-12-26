@@ -52,14 +52,14 @@ export function InsertCoin() {
   return (
     <section
       id="insert-coin"
-      className="relative flex min-h-dvh scroll-mt-16 flex-col justify-center px-8 py-28 md:px-20 lg:px-28"
+      className="relative scroll-mt-14 border-t border-white/10 bg-background/95 px-5 py-16 md:px-10 md:py-20 lg:px-20"
     >
-      <div className="mx-auto w-full max-w-3xl border-2 border-neon-1 bg-black/80 p-8 text-center shadow-[8px_8px_0_var(--neon-2)] backdrop-blur md:p-12">
-        <p className="pixel-font text-xs text-neon-2">{t.insertCoin.stage}</p>
-        <h2 className="extrude mt-2 font-display text-4xl uppercase md:text-6xl">
+      <div className="mx-auto w-full max-w-3xl border-2 border-neon-1 bg-card p-6 text-center shadow-[8px_8px_0_var(--neon-2)] md:p-12">
+        <p className="pixel-font text-sm text-neon-2">{t.insertCoin.stage}</p>
+        <h2 className="extrude-sm mt-2 font-display text-3xl uppercase md:text-5xl">
           {t.insertCoin.title}
         </h2>
-        <p className="mx-auto mt-4 max-w-md text-foreground/80">{t.insertCoin.body}</p>
+        <p className="mx-auto mt-4 max-w-md text-lg text-foreground/90">{t.insertCoin.body}</p>
 
         <Form {...form}>
           <form
@@ -82,7 +82,7 @@ export function InsertCoin() {
                       {...field}
                     />
                   </FormControl>
-                  <FormMessage className="pixel-font text-[0.6rem]" />
+                  <FormMessage className="pixel-font text-sm" />
                 </FormItem>
               )}
             />
@@ -105,16 +105,14 @@ export function InsertCoin() {
       {/* Soutien : jeux gratuits et open source, le studio ne gagne rien */}
       <aside
         aria-labelledby="support-title"
-        className="mx-auto mt-8 grid max-w-3xl items-center gap-6 border-2 border-dashed border-neon-2/70 bg-black/70 p-6 backdrop-blur md:grid-cols-[1fr_auto] md:p-8"
+        className="mx-auto mt-8 grid max-w-3xl items-center gap-6 border-2 border-dashed border-neon-2/70 bg-card p-6 md:grid-cols-[1fr_auto] md:p-8"
       >
         <div>
-          <p className="pixel-font text-xs text-neon-2 animate-[press-start_1.1s_steps(1)_infinite]">
-            {t.support.kicker}
-          </p>
+          <p className="pixel-font text-sm text-neon-2">{t.support.kicker}</p>
           <h3 id="support-title" className="mt-2 font-display text-2xl uppercase md:text-3xl">
             {t.support.title}
           </h3>
-          <p className="mt-3 text-foreground/80">{t.support.body}</p>
+          <p className="mt-3 leading-relaxed text-foreground/90">{t.support.body}</p>
         </div>
         <div className="flex flex-col items-center gap-2">
           <Button asChild size="lg" style={{ "--glow": "var(--neon-2)" } as React.CSSProperties}>
@@ -130,7 +128,7 @@ export function InsertCoin() {
               <CurrencyIcon locale={locale} /> {t.support.cta}
             </a>
           </Button>
-          <p className="pixel-font text-[0.55rem] text-muted-foreground">{t.support.note}</p>
+          <p className="pixel-font text-xs text-muted-foreground">{t.support.note}</p>
         </div>
       </aside>
     </section>

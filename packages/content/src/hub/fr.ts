@@ -113,6 +113,15 @@ export const fr = {
     showMore: "Afficher plus",
     showLess: "Afficher moins",
   },
+  video: {
+    heading: "Vidéos",
+    untitled: "Vidéo {n}",
+    watch: "Voir la démo",
+    previous: "Vidéo précédente",
+    next: "Vidéo suivante",
+    close: "Fermer",
+    notice: "lecture via YouTube",
+  },
   product: {
     featured: "★ SÉLECTION",
     restricted: "accès restreint",

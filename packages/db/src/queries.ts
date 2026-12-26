@@ -26,6 +26,7 @@ export function toProject(row: DbProject): Project {
     externalUrl: row.externalUrl,
     repoUrl: row.repoUrl,
     coverUrl: row.coverUrl,
+    videos: row.videos,
     accent: row.accent,
     tags: row.tags,
     stack: row.stack,

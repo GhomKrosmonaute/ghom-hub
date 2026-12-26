@@ -47,6 +47,8 @@ model Project {
   externalUrl String?
   repoUrl     String?
   coverUrl    String?
+  /// Vidéos de démo (URL YouTube normalisées), la première est mise en avant.
+  videos      String[]      @default([])
   accent      String        @default("#00f0ff")
   tags        String[]      @default([])
   stack       String[]      @default([])

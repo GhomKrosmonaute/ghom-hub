@@ -45,6 +45,8 @@ export interface Project {
   externalUrl: string | null;
   repoUrl: string | null;
   coverUrl: string | null;
+  /** Vidéos de démo : URL YouTube normalisées, la première est mise en avant. */
+  videos: string[];
   /** Couleur néon d'accent, format #rrggbb. */
   accent: string;
   tags: string[];

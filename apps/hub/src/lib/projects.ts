@@ -9,7 +9,9 @@ import {
   type Project,
   productRef,
   projectUrl,
+  resolveVideos,
   STATUS_META,
+  type VideoView,
 } from "@ghom/core";
 
 export const domains: DomainConfig = domainConfigFromEnv(process.env);
@@ -19,7 +21,8 @@ export const STUDIO_URL =
   `${domains.protocol}://${domains.studioLabel}.${domains.rootDomain}`;
 
 /** Projet enrichi côté serveur : le client reçoit des textes traduits et des URLs déjà résolues. */
-export interface ProjectView extends Omit<Project, "translations"> {
+export interface ProjectView extends Omit<Project, "translations" | "videos"> {
+  videos: VideoView[];
   url: string | null;
   host: string | null;
   ref: string;
@@ -30,11 +33,12 @@ export interface ProjectView extends Omit<Project, "translations"> {
 }
 
 /** Projet prêt à afficher dans la langue demandée (textes, libellés, URL résolue). */
-export function toView(project: Project, locale: Locale): ProjectView {
+export async function toView(project: Project, locale: Locale): Promise<ProjectView> {
   const url = projectUrl(project, domains);
   const { translations: _, ...localized } = localizeProject(project, locale);
   return {
     ...localized,
+    videos: await resolveVideos(project.videos, project.name),
     url,
     host: displayHost(url),
     ref: productRef(project),

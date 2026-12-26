@@ -20,6 +20,7 @@ export function toFormDefaults(p: DbProject | null): ProjectFormInput {
     externalUrl: p?.externalUrl ?? "",
     repoUrl: p?.repoUrl ?? "",
     coverUrl: p?.coverUrl ?? "",
+    videos: (p?.videos ?? []).join("\n"),
     accent: p?.accent ?? "#00f0ff",
     tags: list(p?.tags),
     stack: list(p?.stack),

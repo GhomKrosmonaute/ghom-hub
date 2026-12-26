@@ -3,6 +3,7 @@
 import { KIND_META } from "@ghom/core";
 import { playSfx } from "@ghom/ui/hooks/use-sfx";
 import { cn } from "@ghom/ui/lib/utils";
+import { Play } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
 import { useI18n } from "@/i18n/client";
@@ -108,6 +109,11 @@ export function ProductCard({
             />
           )}
           <span className="absolute inset-x-0 top-0 h-px bg-[var(--glow)] opacity-0 shadow-[0_0_12px_var(--glow)] group-hover/card:animate-[card-scan_1.2s_ease-in-out] group-hover/card:opacity-100" />
+          {project.videos.length > 0 && (
+            <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 bg-black/80 px-2 py-1 font-mono text-xs text-[var(--glow)]">
+              <Play className="size-3 fill-current" /> {t.video.heading}
+            </span>
+          )}
           {project.featured && (
             <span className="absolute top-3 left-3 bg-[var(--glow)] px-1.5 py-0.5 font-mono text-[0.55rem] font-bold tracking-[0.2em] text-black">
               {t.product.featured}

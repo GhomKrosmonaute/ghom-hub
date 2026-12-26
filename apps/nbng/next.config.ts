@@ -12,6 +12,8 @@ const config: NextConfig = {
   serverExternalPackages: ["pg", "@prisma/adapter-pg"],
   reactStrictMode: true,
   poweredByHeader: false,
+  // Vignettes YouTube relayées par le site : aucun appel à Google avant la lecture.
+  images: { remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }] },
   turbopack: { root },
 };
 

@@ -6,6 +6,7 @@ const base = {
   externalUrl: null,
   repoUrl: null,
   coverUrl: null,
+  videos: [],
   featured: false,
   playable: false,
   genre: null,

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { type DomainConfig, projectHost } from "./domains";
 import { OWNERS, PROJECT_KINDS, PROJECT_STATUSES } from "./types";
+import { canonicalVideoUrl, parseVideoUrl } from "./video";
 
 /** "" ou espaces → null ; sinon la chaîne nettoyée. */
 const optionalText = (max: number) =>
@@ -25,6 +26,28 @@ const csvList = z
   .transform((v) => {
     const items = (Array.isArray(v) ? v : (v ?? "").split(",")).map((s) => s.trim());
     return [...new Set(items.filter(Boolean))];
+  });
+
+/** Liens YouTube, un par ligne (ou déjà en tableau) → URL normalisées, sans doublons. */
+const videoList = z
+  .union([z.string(), z.array(z.string())])
+  .optional()
+  .transform((v, ctx) => {
+    const items = (Array.isArray(v) ? v : (v ?? "").split(/[\s,]+/)).filter((s) => s.trim());
+    const urls = new Map<string, string>();
+    for (const item of items) {
+      const ref = parseVideoUrl(item);
+      if (!ref) {
+        ctx.addIssue({ code: "custom", message: `Lien vidéo YouTube non reconnu : ${item}` });
+        return z.NEVER;
+      }
+      if (!urls.has(ref.id)) urls.set(ref.id, canonicalVideoUrl(ref));
+    }
+    if (urls.size > 24) {
+      ctx.addIssue({ code: "custom", message: "24 vidéos max." });
+      return z.NEVER;
+    }
+    return [...urls.values()];
   });
 
 const translationSchema = z
@@ -75,6 +98,7 @@ export function projectInputSchema(domains: DomainConfig) {
       externalUrl: optionalUrl,
       repoUrl: optionalUrl,
       coverUrl: optionalUrl,
+      videos: videoList,
       accent: z
         .string()
         .trim()

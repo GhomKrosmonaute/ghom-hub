@@ -2,9 +2,9 @@ import { describe, expect, test } from "bun:test";
 import { seedProjectsAsProjects } from "@ghom/db/seed-data";
 import { toView, withLocale } from "./projects";
 
-describe("toView", () => {
-  const views = seedProjectsAsProjects().map((p) => toView(p, "fr"));
-  const viewsEn = seedProjectsAsProjects().map((p) => toView(p, "en"));
+describe("toView", async () => {
+  const views = await Promise.all(seedProjectsAsProjects().map((p) => toView(p, "fr")));
+  const viewsEn = await Promise.all(seedProjectsAsProjects().map((p) => toView(p, "en")));
 
   test("résout les sous-domaines perso sur le domaine racine", () => {
     const ledger = views.find((v) => v.slug === "neon-ledger")!;

@@ -12,7 +12,7 @@ plain entry: saving revalidates the sites (or they refresh within 60 s by ISR).
 Where it shows:
 - `owner = PERSONAL` → **ghom.fr** (hub).
 - `owner = STUDIO` → **nobrainnogame.ghom.fr** (studio portal; games also get the
-  « Select your game » screen).
+  « Choisis ton jeu » screen).
 
 ## 1. Gather the facts first (never invent them)
 
@@ -46,6 +46,7 @@ Ask the user only for real choices: **featured or not**, and the status when it 
 | Liens | Sous-domaine | label only (`devgame`). Becomes `<label>.ghom.fr` (PERSONAL) or `<label>.nobrainnogame.ghom.fr` (STUDIO). Reserved: `www api admin mail nobrainnogame`. **Takes priority over URL externe.** |
 | | URL externe | used only without a subdomain (docs, store page…) |
 | | Code source, Visuel | |
+| | Vidéos de démo | YouTube links, one per line (max 24); the first one opens with « Voir la démo ». `/shorts/` links play vertically, `watch?v=` ones in landscape. Titles are fetched from YouTube. Shown on both sites |
 | Jeu | Genre, Joueurs, Plateformes | studio games only |
 | English | name (only if different), tagline, description, genre, players, tags | empty = French text shown |
 

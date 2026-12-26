@@ -11,10 +11,7 @@ export default async function NotFound() {
         <h1 className="extrude font-display text-6xl text-neon-1 md:text-8xl">
           {t.notFound.title}
         </h1>
-        <Link
-          href={localizePath(locale)}
-          className="pixel-font animate-[press-start_1s_steps(1)_infinite] text-sm text-foreground"
-        >
+        <Link href={localizePath(locale)} className="pixel-font text-sm text-foreground">
           {t.notFound.continue}
         </Link>
       </div>

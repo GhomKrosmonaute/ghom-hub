@@ -7,3 +7,4 @@ export * from "./secrets";
 export * from "./sprite";
 export * from "./types";
 export * from "./validation";
+export * from "./video";

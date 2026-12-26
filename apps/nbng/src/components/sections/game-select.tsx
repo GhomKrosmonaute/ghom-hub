@@ -1,9 +1,10 @@
 "use client";
 
 import { Button } from "@ghom/ui/components/button";
+import { VideoGallery } from "@ghom/ui/cyber/video-gallery";
 import { playSfx } from "@ghom/ui/hooks/use-sfx";
 import { cn } from "@ghom/ui/lib/utils";
-import { Code2, Play } from "lucide-react";
+import { Code2, Play, Video } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/i18n/client";
 import type { ProjectView } from "@/lib/projects";
@@ -11,10 +12,12 @@ import { addScore } from "../arcade/score";
 import { isTyping } from "../arcade/stages";
 import { PixelSprite } from "./pixel-sprite";
 
-/** Écran de sélection façon borne : liste de cartouches + grand écran de prévisualisation. */
+/** Écran de sélection façon borne : liste de cartouches (bande sur mobile) + fiche du jeu. */
 export function GameSelect({ games }: { games: ProjectView[] }) {
   const { t } = useI18n();
   const [index, setIndex] = useState(0);
+  const [video, setVideo] = useState<number | null>(null);
+  const list = useRef<HTMLOListElement>(null);
   const section = useRef<HTMLElement>(null);
   const inView = useRef(false);
   const game = games[index];
@@ -24,7 +27,9 @@ export function GameSelect({ games }: { games: ProjectView[] }) {
     if (next === index) return;
     playSfx("hover");
     addScore(50);
+    setVideo(null);
     setIndex(next);
+    list.current?.children[next]?.scrollIntoView({ block: "nearest", inline: "center" });
   };
 
   // Navigation au clavier quand l'écran de sélection est visible
@@ -39,14 +44,16 @@ export function GameSelect({ games }: { games: ProjectView[] }) {
     );
     io.observe(el);
     const onKey = (e: KeyboardEvent) => {
-      if (!inView.current || isTyping(e)) return;
-      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      if (!inView.current || isTyping(e) || video !== null) return;
+      // ↑ ↓ font défiler la page, sauf quand le focus est dans la liste.
+      const inList = Boolean(list.current?.contains(e.target as Node));
+      if (e.key === "ArrowRight" || (inList && e.key === "ArrowDown")) {
         e.preventDefault();
         select(index + 1);
-      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      } else if (e.key === "ArrowLeft" || (inList && e.key === "ArrowUp")) {
         e.preventDefault();
         select(index - 1);
-      } else if (e.key === "Enter" && game?.url && game.playable) {
+      } else if (e.key === "Enter" && e.target === document.body && game?.url && game.playable) {
         playSfx("coin");
         window.open(game.url, "_blank", "noopener");
       }
@@ -62,7 +69,7 @@ export function GameSelect({ games }: { games: ProjectView[] }) {
     return (
       <section
         id="jeux"
-        className="flex min-h-dvh flex-col justify-center px-8 py-28 md:px-20 lg:px-28"
+        className="scroll-mt-14 border-t border-white/10 bg-background/95 px-5 py-16 md:px-10 md:py-20 lg:px-20"
       >
         <p className="pixel-font text-center text-muted-foreground">{t.games.empty}</p>
       </section>
@@ -75,163 +82,169 @@ export function GameSelect({ games }: { games: ProjectView[] }) {
     <section
       ref={section}
       id="jeux"
-      className="relative flex min-h-dvh scroll-mt-16 flex-col justify-center px-8 py-28 md:px-20 lg:px-28"
+      className="relative scroll-mt-14 border-t border-white/10 bg-background/95 px-5 py-16 md:px-10 md:py-20 lg:px-20"
     >
-      <header className="mb-10 text-center">
-        <p className="pixel-font text-xs text-neon-2">{t.games.stage}</p>
-        <h2 className="extrude mt-2 font-display text-4xl uppercase md:text-6xl">
-          {t.games.title}
-        </h2>
-        <p className="pixel-font mt-3 hidden text-[0.6rem] text-muted-foreground md:block">
-          {t.games.keys}
-        </p>
-      </header>
+      <div className="mx-auto max-w-7xl">
+        <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+          <div>
+            <p className="pixel-font text-sm text-neon-2">{t.games.stage}</p>
+            <h2 className="extrude-sm mt-1 font-display text-3xl uppercase md:text-5xl">
+              {t.games.title}
+            </h2>
+          </div>
+          <p className="pixel-font hidden text-sm text-muted-foreground lg:block">{t.games.keys}</p>
+        </header>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(260px,360px)_1fr]">
-        {/* Cartouches */}
-        <ol className="flex flex-col gap-2" aria-label={t.games.aria}>
-          {games.map((g, i) => {
-            const on = i === index;
-            return (
-              <li key={g.id}>
-                <button
-                  type="button"
-                  aria-current={on}
-                  onClick={() => select(i)}
-                  onPointerEnter={() => select(i)}
-                  style={{ "--glow": g.accent } as React.CSSProperties}
-                  className={cn(
-                    "group relative flex w-full items-center gap-3 border-2 bg-black/70 p-3 text-left backdrop-blur transition-all duration-150",
-                    on
-                      ? "translate-x-2 border-[var(--glow)] shadow-[4px_4px_0_var(--glow)]"
-                      : "border-white/10 hover:border-white/30",
-                  )}
-                >
-                  <span
+        <div className="grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start">
+          {/* Cartouches */}
+          <ol
+            ref={list}
+            aria-label={t.games.aria}
+            className="-mx-5 flex min-w-0 snap-x gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:thin] md:-mx-10 md:px-10 lg:mx-0 lg:sticky lg:top-20 lg:flex-col lg:overflow-visible lg:p-0"
+          >
+            {games.map((g, i) => {
+              const on = i === index;
+              return (
+                <li key={g.id} className="w-60 shrink-0 snap-center lg:w-full">
+                  <button
+                    type="button"
+                    aria-current={on}
+                    onClick={() => select(i)}
+                    style={{ "--glow": g.accent } as React.CSSProperties}
                     className={cn(
-                      "pixel-font w-4 text-xs text-[var(--glow)]",
-                      on ? "animate-blink" : "opacity-0",
+                      "flex h-full w-full items-center gap-3 border-2 bg-card p-3 text-left transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-[var(--glow)]",
+                      on
+                        ? "border-[var(--glow)] bg-[color-mix(in_oklab,var(--glow)_14%,var(--card))]"
+                        : "border-white/20 hover:border-white/50",
                     )}
                   >
-                    ▶
-                  </span>
-                  <PixelSprite seed={g.slug} color={g.accent} className="size-10 shrink-0" />
-                  <span className="min-w-0 flex-1">
-                    <span
-                      className="block truncate font-display text-lg uppercase"
-                      style={{ color: on ? g.accent : undefined }}
-                    >
-                      {g.name}
+                    <PixelSprite seed={g.slug} color={g.accent} className="size-10 shrink-0" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-display text-base leading-tight uppercase">
+                        {g.name}
+                      </span>
+                      <span className="mt-1 block text-sm leading-snug text-muted-foreground">
+                        {g.genre}
+                      </span>
                     </span>
-                    <span className="pixel-font block truncate text-[0.55rem] text-muted-foreground">
-                      {g.genre} · {g.stock}
-                    </span>
-                  </span>
-                  <span className="pixel-font text-[0.6rem] text-muted-foreground">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
 
-        {/* Écran */}
-        <article
-          key={game.id}
-          style={{ "--glow": game.accent } as React.CSSProperties}
-          className="relative overflow-hidden rounded-[18px] border-2 border-[var(--glow)] bg-black/85 shadow-[0_0_60px_-20px_var(--glow),inset_0_0_80px_rgb(0_0_0/0.9)] backdrop-blur"
-        >
-          <div className="relative grid aspect-[16/8] max-h-[44vh] w-full place-items-center overflow-hidden border-b-2 border-[var(--glow)]/40 [animation:crt-on_.45s_ease-out]">
-            <div
-              className="absolute inset-0"
-              style={{
-                background: `radial-gradient(circle at 50% 60%, color-mix(in oklab, ${game.accent} 35%, transparent), transparent 60%), repeating-linear-gradient(90deg, transparent 0 22px, color-mix(in oklab, ${game.accent} 10%, transparent) 22px 23px)`,
-              }}
-            />
-            {game.coverUrl ? (
-              // biome-ignore lint/performance/noImgElement: visuels externes
-              <img
-                src={game.coverUrl}
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover"
+          {/* Fiche */}
+          <article
+            key={game.id}
+            style={{ "--glow": game.accent } as React.CSSProperties}
+            className="min-w-0 overflow-hidden rounded-2xl border-2 border-[var(--glow)] bg-card"
+          >
+            <div className="relative grid aspect-[2/1] max-h-[36vh] w-full place-items-center overflow-hidden border-b-2 border-[var(--glow)]/40 [animation:crt-on_.45s_ease-out]">
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: `radial-gradient(circle at 50% 60%, color-mix(in oklab, ${game.accent} 35%, transparent), transparent 60%)`,
+                }}
               />
-            ) : (
-              <PixelSprite
-                seed={game.slug}
-                color={game.accent}
-                className="relative h-[62%] w-auto animate-bounce drop-shadow-[0_0_20px_var(--glow)] [animation-duration:1.6s]"
-              />
-            )}
-            <div className="scanlines absolute inset-0" />
-            <p className="pixel-font absolute top-3 left-4 text-[0.6rem] text-[var(--glow)]">
-              {game.ref}
-            </p>
-            <p className="pixel-font absolute top-3 right-4 bg-[var(--glow)] px-1.5 py-0.5 text-[0.55rem] text-black">
-              {game.stock}
-            </p>
-          </div>
-
-          <div className="grid gap-6 p-5 md:grid-cols-[1.4fr_1fr] md:p-7">
-            <div>
-              <h3 className="font-display text-3xl uppercase text-[var(--glow)] md:text-4xl">
-                {game.name}
-              </h3>
-              <p className="mt-1 text-lg text-foreground/90">{game.tagline}</p>
-              <p className="mt-3 leading-relaxed text-foreground/70">{game.description}</p>
+              {game.coverUrl ? (
+                // biome-ignore lint/performance/noImgElement: visuels externes
+                <img
+                  src={game.coverUrl}
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              ) : (
+                <PixelSprite
+                  seed={game.slug}
+                  color={game.accent}
+                  className="relative h-[62%] w-auto"
+                />
+              )}
             </div>
-            <div className="flex flex-col gap-4">
-              <dl className="pixel-font grid grid-cols-2 gap-x-4 gap-y-3 text-[0.6rem]">
+
+            <div className="p-5 md:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <h3 className="font-display text-2xl leading-tight uppercase text-[var(--glow)] md:text-4xl">
+                    {game.name}
+                  </h3>
+                  <span className="pixel-font bg-[var(--glow)] px-2 py-0.5 text-xs font-semibold text-black">
+                    {game.stock}
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-3 max-sm:w-full">
+                  {playable ? (
+                    <Button asChild size="lg" className="max-sm:flex-1">
+                      <a
+                        href={game.url!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => playSfx("coin")}
+                      >
+                        <Play /> {t.games.play}
+                      </a>
+                    </Button>
+                  ) : (
+                    <Button size="lg" variant="outline" disabled className="max-sm:flex-1">
+                      {t.games.soon}
+                    </Button>
+                  )}
+                  {game.videos.length > 0 && (
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      className="max-sm:flex-1"
+                      onClick={() => {
+                        playSfx("click");
+                        setVideo(0);
+                      }}
+                    >
+                      <Video /> {t.video.watch}
+                    </Button>
+                  )}
+                </div>
+              </div>
+
+              <p className="mt-4 text-lg leading-snug font-semibold md:text-xl">{game.tagline}</p>
+              <p className="mt-3 max-w-[70ch] leading-relaxed text-foreground/90">
+                {game.description}
+              </p>
+
+              <VideoGallery
+                videos={game.videos}
+                projectName={game.name}
+                labels={t.video}
+                index={video}
+                onIndexChange={setVideo}
+                className="mt-6"
+              />
+
+              <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 pt-5 lg:grid-cols-4">
                 {[
                   [t.games.genre, game.genre ?? "—"],
                   [t.games.players, game.players ?? "—"],
-                  [t.games.platforms, game.platforms.join(" / ") || "—"],
+                  [t.games.platforms, game.platforms.join(", ") || "—"],
                   [t.games.release, String(game.year)],
                 ].map(([k, v]) => (
                   <div key={k}>
-                    <dt className="text-neon-2">{k}</dt>
-                    <dd className="mt-0.5 text-foreground">{v}</dd>
+                    <dt className="text-sm text-muted-foreground">{k}</dt>
+                    <dd className="mt-0.5">{v}</dd>
                   </div>
                 ))}
               </dl>
-              <div className="mt-auto flex flex-wrap gap-3">
-                {playable ? (
-                  <Button asChild size="lg" className="flex-1">
-                    <a
-                      href={game.url!}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => playSfx("coin")}
-                    >
-                      <Play /> {t.games.play}
-                    </a>
-                  </Button>
-                ) : (
-                  <Button size="lg" variant="outline" disabled className="flex-1">
-                    {t.games.soon}
-                  </Button>
-                )}
-                {game.repoUrl && (
-                  <Button asChild size="lg" variant="outline">
-                    <a
-                      href={game.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={t.games.source}
-                    >
-                      <Code2 />
-                    </a>
-                  </Button>
-                )}
-              </div>
-              {game.host && (
-                <p className="pixel-font truncate text-[0.55rem] text-muted-foreground">
-                  {game.host}
-                </p>
+              {game.repoUrl && (
+                <a
+                  href={game.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 text-sm underline underline-offset-4 hover:text-[var(--glow)]"
+                >
+                  <Code2 className="size-4" /> {t.games.source}
+                </a>
               )}
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
     </section>
   );

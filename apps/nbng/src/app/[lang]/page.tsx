@@ -15,7 +15,7 @@ export const revalidate = 60;
 export default async function StudioPage() {
   const [locale, t] = await Promise.all([getLocale(), getDictionary()]);
   const { data } = await getProjects("STUDIO");
-  const games = data.map((p) => toView(p, locale));
+  const games = await Promise.all(data.map((p) => toView(p, locale)));
   const hubUrl = withLocale(HUB_URL, locale);
 
   return (
@@ -39,7 +39,7 @@ export default async function StudioPage() {
           ]}
         />
         <InsertCoin />
-        <footer className="pixel-font px-8 pt-6 pb-24 text-center text-[0.6rem] text-muted-foreground">
+        <footer className="pixel-font border-t border-white/10 bg-background px-5 py-10 text-center text-sm leading-loose text-muted-foreground">
           NO BRAIN NO GAME · {t.footer.by}{" "}
           <a href={hubUrl} className="text-[#00f0ff] hover:underline">
             GHOM.FR

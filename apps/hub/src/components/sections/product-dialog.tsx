@@ -9,9 +9,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@ghom/ui/components/dialog";
+import { VideoGallery } from "@ghom/ui/cyber/video-gallery";
 import { playSfx } from "@ghom/ui/hooks/use-sfx";
 import { cn } from "@ghom/ui/lib/utils";
-import { Code2, Rocket } from "lucide-react";
+import { Code2, Play, Rocket } from "lucide-react";
+import { useState } from "react";
 import { useI18n } from "@/i18n/client";
 import type { ProjectView } from "@/lib/projects";
 import { TONE_CLASS } from "./product-card";
@@ -26,6 +28,7 @@ export function ProductDialog({
   onClose: () => void;
 }) {
   const { t } = useI18n();
+  const [video, setVideo] = useState<number | null>(null);
   return (
     <Dialog open={Boolean(project)} onOpenChange={(o) => !o && onClose()}>
       {project && (
@@ -108,6 +111,18 @@ export function ProductDialog({
                     </a>
                   </Button>
                 )}
+                {project.videos.length > 0 && (
+                  <Button
+                    variant="outline"
+                    data-lock={t.video.watch}
+                    onClick={() => {
+                      playSfx("click");
+                      setVideo(0);
+                    }}
+                  >
+                    <Play /> {t.video.watch}
+                  </Button>
+                )}
                 {project.repoUrl && (
                   <Button asChild variant="outline">
                     <a
@@ -123,6 +138,16 @@ export function ProductDialog({
               </div>
             </div>
           </div>
+          {project.videos.length > 0 && (
+            <VideoGallery
+              videos={project.videos}
+              projectName={project.name}
+              labels={t.video}
+              index={video}
+              onIndexChange={setVideo}
+              className="border-t border-white/5 p-6"
+            />
+          )}
         </DialogContent>
       )}
     </Dialog>
