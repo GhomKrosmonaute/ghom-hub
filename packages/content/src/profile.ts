@@ -87,7 +87,7 @@ export const defaultProfile: ProfileData = {
     },
     { label: "Malt", href: "https://www.malt.fr/profile/camilleabella", code: "MLT" },
     { label: "Discord", href: "https://discord.gg/kYxDWWQJ8q", code: "DC" },
-    { label: "E-mail", href: "mailto:camille.abella@proton.me", code: "@" },
+    { label: "contact@ghom.fr", href: "mailto:contact@ghom.fr", code: "@" },
     { label: "Buy me a coffee", href: "https://buymeacoffee.com/ghom", code: "¤" },
   ],
   texts: {
