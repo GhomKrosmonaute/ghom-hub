@@ -13,6 +13,7 @@ import { VideoGallery } from "@ghom/ui/cyber/video-gallery";
 import { playSfx } from "@ghom/ui/hooks/use-sfx";
 import { cn } from "@ghom/ui/lib/utils";
 import { Code2, Play, Rocket } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";
 import type { ProjectView } from "@/lib/projects";
@@ -38,13 +39,23 @@ export function ProductDialog({
           className="max-h-[90dvh] overflow-y-auto p-0 sm:max-w-3xl"
         >
           <div className="grid md:grid-cols-[1fr_1.2fr]">
-            <div className="tech-grid relative grid min-h-56 place-items-center border-b border-white/5 [--neon-1:var(--glow)] md:border-r md:border-b-0">
-              <ProductGlyph
-                slug={project.slug}
-                code={KIND_META[project.kind].code}
-                className="h-52 w-52"
-              />
-              <span className="absolute bottom-3 left-3 font-mono text-[0.6rem] tracking-[0.2em] text-muted-foreground">
+            <div className="tech-grid @container relative grid min-h-56 place-items-center border-b border-white/5 [--neon-1:var(--glow)] md:border-r md:border-b-0">
+              {project.coverUrl ? (
+                <Image
+                  src={project.coverUrl}
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 350px, 100vw"
+                  className="object-contain md:[mask-image:linear-gradient(transparent,black_25%,black_75%,transparent)] md:[mask-size:100%_calc(100cqw*0.625)] md:[mask-position:center] md:[mask-repeat:no-repeat]"
+                />
+              ) : (
+                <ProductGlyph
+                  slug={project.slug}
+                  code={KIND_META[project.kind].code}
+                  className="h-52 w-52"
+                />
+              )}
+              <span className="absolute bottom-3 left-3 md:top-3 md:bottom-auto font-mono text-xs tracking-[0.2em] text-muted-foreground">
                 {project.ref}
               </span>
             </div>

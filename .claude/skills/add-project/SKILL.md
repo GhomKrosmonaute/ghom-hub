@@ -52,9 +52,16 @@ Ask the user only for real choices: **featured or not**, and the status when it 
 
 ### Cover image (« Visuel »)
 
-Only the **studio portal** displays covers (`game-select.tsx`, cropped `object-cover` to
-**2:1 from the centre**); ghom.fr draws a generated glyph instead, so skip covers for
-personal projects. Host covers in this repo, never hotlink:
+Both sites display covers: the studio portal (`game-select.tsx`, cropped `object-cover` to
+**2:1 from the centre**) and the ghom.fr arsenal cards (16:10; without a cover, a generated glyph).
+
+**Personal project with a real icon or logo**: make a cover in the Astragram style, i.e.
+1600×1000, radial gradient in the brand colour, the icon in a centred 560 px tile (130 px
+radius, soft shadow), no text. Use a vector or large source, never an enlarged small PNG. Save it to
+`apps/hub/public/covers/<slug>.webp` and set « Visuel » to `https://ghom.fr/covers/<slug>.webp`.
+No icon: leave the field empty, never invent a logo.
+
+Studio games, hosted in this repo (never hotlink):
 
 ```bash
 magick <source.png> -strip -quality 88 apps/nbng/public/covers/<slug>.webp
