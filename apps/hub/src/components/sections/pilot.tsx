@@ -10,7 +10,7 @@ import { BackpackSchematic } from "./backpack-schematic";
 import { GithubTelemetry } from "./github-telemetry";
 import { Panel, SectionHeader } from "./section-header";
 
-/** Emblème du pilote : monogramme « G » anguleux dans un réticule de visée. */
+/** Emblème du pilote : la favicon du site dans un réticule de visée. */
 function PilotEmblem() {
   const ticks = Array.from({ length: 24 }, (_, i) => i * 15);
   const spin =
@@ -18,10 +18,6 @@ function PilotEmblem() {
   return (
     <svg viewBox="0 0 200 200" className="h-full w-full" aria-hidden>
       <defs>
-        <linearGradient id="emblem-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--neon-1)" />
-          <stop offset="1" stopColor="var(--neon-2)" />
-        </linearGradient>
         <clipPath id="emblem-hex">
           <path d="M100 30 160.6 65v70L100 170 39.4 135V65Z" />
         </clipPath>
@@ -67,16 +63,17 @@ function PilotEmblem() {
         strokeDasharray="2 4"
         opacity=".35"
       />
-      {/* Monogramme */}
-      <path
-        d="M128 76H84L72 88v24l12 12h32l12-12v-14h-26"
+      {/* Favicon (même tracé que app/icon.svg) */}
+      <g
         fill="none"
-        stroke="url(#emblem-g)"
-        strokeWidth="11"
-        strokeLinejoin="miter"
-        transform="translate(100 100) scale(.85) translate(-100 -100)"
-        className="drop-shadow-[0_0_6px_var(--neon-1)]"
-      />
+        stroke="var(--neon-1)"
+        transform="translate(100 100) scale(3.1) translate(-16 -15.5)"
+        className="drop-shadow-[0_0_2px_var(--neon-1)]"
+      >
+        <path d="M6 4h20l2 2v8l-6 4H10L4 14V6z" strokeWidth="2" />
+        <path d="M9 10h5M18 10h5" stroke="var(--neon-2)" strokeWidth="2.5" />
+        <path d="M8 22h16M11 27h10" strokeWidth="1.5" />
+      </g>
       {/* Balayage */}
       <g clipPath="url(#emblem-hex)">
         <rect x="30" y="30" width="140" height="2" fill="var(--neon-1)" opacity=".5">
