@@ -34,6 +34,10 @@
   }
 }
 
+::selection {
+  background: var(--neon-1);
+}
+
 /* CV (/cv) : une feuille A4 sans marge, couleurs conservées à l'impression et dans le PDF. */
 @media print {
   @page {
