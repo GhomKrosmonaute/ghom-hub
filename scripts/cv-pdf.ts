@@ -7,7 +7,8 @@ import { chromium } from "playwright";
 import { cvPdfPath } from "../packages/content/src/cv";
 
 const base = process.argv[2] ?? "http://localhost:3000";
-const browser = await chromium.launch();
+// Full Chromium: the default headless shell splits words in the PDF text ("TypeS cript").
+const browser = await chromium.launch({ channel: "chromium" });
 const page = await browser.newPage();
 for (const [locale, path] of [
   ["fr", "/cv"],

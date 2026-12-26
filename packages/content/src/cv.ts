@@ -37,7 +37,7 @@ export type Cv = {
 
 const contact = [
   { label: "ghom.fr", href: "https://ghom.fr" },
-  { label: "camille.abella@proton.me", href: "mailto:camille.abella@proton.me" },
+  { label: "contact@ghom.fr", href: "mailto:contact@ghom.fr" },
   { label: "github.com/GhomKrosmonaute", href: "https://github.com/GhomKrosmonaute" },
   { label: "linkedin.com/in/ghom", href: "https://www.linkedin.com/in/ghom/" },
 ];
