@@ -76,6 +76,7 @@ export const en: Dictionary = {
   pilot: {
     kicker: "File · Access granted",
     title: "The pilot",
+    portrait: "Portrait of Ghom",
     activity: "Activity",
     activityValue: "Freelance",
     base: "Base",

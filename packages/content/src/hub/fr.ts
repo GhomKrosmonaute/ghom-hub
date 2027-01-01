@@ -81,6 +81,7 @@ export const fr = {
   pilot: {
     kicker: "Dossier · Accès autorisé",
     title: "Le pilote",
+    portrait: "Portrait de Ghom",
     activity: "Activité",
     activityValue: "Freelance",
     base: "Base",

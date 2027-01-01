@@ -10,77 +10,95 @@ import { BackpackSchematic } from "./backpack-schematic";
 import { GithubTelemetry } from "./github-telemetry";
 import { Panel, SectionHeader } from "./section-header";
 
-/** Emblème du pilote : la favicon du site dans un réticule de visée. */
-function PilotEmblem() {
+const PORTRAIT = "/pilot/portrait.webp";
+
+/**
+ * Emblème du pilote : la favicon du site dans un réticule de visée.
+ * Au survol, au clavier ou au toucher, la mascotte glitche et laisse voir le portrait
+ * (styles `.pilot-*` dans globals.css).
+ */
+function PilotEmblem({ label }: { label: string }) {
   const ticks = Array.from({ length: 24 }, (_, i) => i * 15);
   const spin =
     "origin-center [transform-box:fill-box] motion-safe:animate-[spin_var(--d)_linear_infinite]";
   return (
-    <svg viewBox="0 0 200 200" className="h-full w-full" aria-hidden>
-      <defs>
-        <clipPath id="emblem-hex">
-          <path d="M100 30 160.6 65v70L100 170 39.4 135V65Z" />
-        </clipPath>
-      </defs>
-      {/* Couronne graduée, rotation lente */}
-      <g className={spin} style={{ "--d": "60s" } as React.CSSProperties}>
-        {ticks.map((a) => (
-          <line
-            key={a}
-            x1="100"
-            y1="4"
-            x2="100"
-            y2={a % 90 === 0 ? 14 : 9}
-            stroke="var(--neon-1)"
-            strokeWidth={a % 90 === 0 ? 2 : 1}
-            opacity={a % 90 === 0 ? 0.9 : 0.4}
-            transform={`rotate(${a} 100 100)`}
-          />
-        ))}
-      </g>
-      {/* Arcs de verrouillage, rotation inverse */}
-      <g
-        className={`${spin} [animation-direction:reverse]`}
-        style={{ "--d": "24s" } as React.CSSProperties}
-        fill="none"
-        stroke="var(--neon-2)"
-        strokeWidth="1.5"
+    <button type="button" aria-label={label} className="pilot-emblem">
+      <svg viewBox="0 0 200 200" className="h-full w-full" aria-hidden>
+        <defs>
+          <clipPath id="emblem-hex">
+            <path d="M100 30 160.6 65v70L100 170 39.4 135V65Z" />
+          </clipPath>
+        </defs>
+        {/* Couronne graduée, rotation lente */}
+        <g className={spin} style={{ "--d": "60s" } as React.CSSProperties}>
+          {ticks.map((a) => (
+            <line
+              key={a}
+              x1="100"
+              y1="4"
+              x2="100"
+              y2={a % 90 === 0 ? 14 : 9}
+              stroke="var(--neon-1)"
+              strokeWidth={a % 90 === 0 ? 2 : 1}
+              opacity={a % 90 === 0 ? 0.9 : 0.4}
+              transform={`rotate(${a} 100 100)`}
+            />
+          ))}
+        </g>
+        {/* Arcs de verrouillage, rotation inverse */}
+        <g
+          className={`${spin} [animation-direction:reverse]`}
+          style={{ "--d": "24s" } as React.CSSProperties}
+          fill="none"
+          stroke="var(--neon-2)"
+          strokeWidth="1.5"
+        >
+          <path d="M100 18a82 82 0 0 1 58 24" />
+          <path d="M100 182a82 82 0 0 1-58-24" />
+        </g>
+        {/* Hexagone */}
+        <path
+          d="M100 30 160.6 65v70L100 170 39.4 135V65Z"
+          fill="#05060b"
+          stroke="var(--neon-1)"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M100 40 152 70v60l-52 30-52-30V70Z"
+          fill="none"
+          stroke="var(--neon-1)"
+          strokeDasharray="2 4"
+          opacity=".35"
+        />
+        {/* Favicon (même tracé que app/icon.svg) */}
+        <g
+          fill="none"
+          stroke="var(--neon-1)"
+          transform="translate(100 100) scale(3.1) translate(-16 -15.5)"
+          className="drop-shadow-[0_0_2px_var(--neon-1)]"
+        >
+          <g className="pilot-mascot">
+            <path d="M6 4h20l2 2v8l-6 4H10L4 14V6z" strokeWidth="2" />
+            <path d="M9 10h5M18 10h5" stroke="var(--neon-2)" strokeWidth="2.5" />
+            <path d="M8 22h16M11 27h10" strokeWidth="1.5" />
+          </g>
+        </g>
+        {/* Balayage */}
+        <g clipPath="url(#emblem-hex)">
+          <rect x="30" y="30" width="140" height="2" fill="var(--neon-1)" opacity=".5">
+            <animate attributeName="y" values="30;168;30" dur="5s" repeatCount="indefinite" />
+          </rect>
+        </g>
+      </svg>
+      <span
+        aria-hidden
+        className="pilot-portrait"
+        style={{ "--portrait": `url(${PORTRAIT})` } as React.CSSProperties}
       >
-        <path d="M100 18a82 82 0 0 1 58 24" />
-        <path d="M100 182a82 82 0 0 1-58-24" />
-      </g>
-      {/* Hexagone */}
-      <path
-        d="M100 30 160.6 65v70L100 170 39.4 135V65Z"
-        fill="#05060b"
-        stroke="var(--neon-1)"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M100 40 152 70v60l-52 30-52-30V70Z"
-        fill="none"
-        stroke="var(--neon-1)"
-        strokeDasharray="2 4"
-        opacity=".35"
-      />
-      {/* Favicon (même tracé que app/icon.svg) */}
-      <g
-        fill="none"
-        stroke="var(--neon-1)"
-        transform="translate(100 100) scale(3.1) translate(-16 -15.5)"
-        className="drop-shadow-[0_0_2px_var(--neon-1)]"
-      >
-        <path d="M6 4h20l2 2v8l-6 4H10L4 14V6z" strokeWidth="2" />
-        <path d="M9 10h5M18 10h5" stroke="var(--neon-2)" strokeWidth="2.5" />
-        <path d="M8 22h16M11 27h10" strokeWidth="1.5" />
-      </g>
-      {/* Balayage */}
-      <g clipPath="url(#emblem-hex)">
-        <rect x="30" y="30" width="140" height="2" fill="var(--neon-1)" opacity=".5">
-          <animate attributeName="y" values="30;168;30" dur="5s" repeatCount="indefinite" />
-        </rect>
-      </g>
-    </svg>
+        <span className="pilot-slice" />
+        <span className="pilot-slice" />
+      </span>
+    </button>
   );
 }
 
@@ -99,7 +117,7 @@ export async function Pilot() {
         <Panel className="min-w-0 p-6 lg:sticky lg:top-24">
           <Brackets inset={8} />
           <div className="mx-auto aspect-square w-48">
-            <PilotEmblem />
+            <PilotEmblem label={t.pilot.portrait} />
           </div>
           <div className="mt-4 text-center">
             <p className="font-display text-4xl font-black tracking-wider neon-text">

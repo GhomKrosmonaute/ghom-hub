@@ -74,7 +74,7 @@ export function Reticle() {
       />
       <div
         ref={ring}
-        className="group absolute -top-5 -left-5 size-10 will-change-transform data-[locked=true]:[&>span]:border-neon-2"
+        className="reticle-hud group absolute -top-5 -left-5 size-10 will-change-transform data-[locked=true]:[&>span]:border-neon-2"
       >
         <span className="absolute inset-0 rounded-full border border-dashed border-neon-1/80" />
         <span className="absolute top-0 left-1/2 h-2 w-px -translate-x-1/2 bg-neon-1" />
@@ -84,7 +84,7 @@ export function Reticle() {
       </div>
       <div
         ref={label}
-        className="absolute top-0 left-0 whitespace-nowrap border-l border-neon-2 bg-black/70 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.2em] text-neon-2 opacity-0 transition-opacity"
+        className="reticle-hud absolute top-0 left-0 whitespace-nowrap border-l border-neon-2 bg-black/70 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.2em] text-neon-2 opacity-0 transition-opacity"
       />
     </div>
   );
